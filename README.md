@@ -1,47 +1,44 @@
 ## DPMM: Amplifying Prominent Representations in Multimodal Learning via Variational Dirichlet Process
 
-**Our paper is accepted at NeurIPS 2025!**
+**This paper is accepted at NeurIPS 2025!**
 
-Table of contents
-=================
+-------------
+### Table of contents
 
 <!--ts-->
-- [Table of contents](#table-of-contents)
 - [Background](#background)
-- [Overview of the DPMM network](#overview-of-the-dpmm-network)
+- [Overview of the DPMM](#overview-of-the-dpmm)
 - [Environment setup](#environment-setup)
-  - [Dataset](#dataset)
+- [Dataset](#dataset)
 - [Overview of the network with DPMM module](#overview-of-the-network-with-dpmm-module)
   - [Model training](#model-training)
   - [Model evaluation](#model-evaluation)
 - [Citation](#citation)
-   
+  
 <!--te-->
 
-Background
-============
-Developing effective multimodal fusion approaches has been increasingly essential as they demonstrate promising performance in many real-world scenarios, such as healthcare and finance. The key challenge is how to preserve the feature expressiveness in each modality while learning cross-modal interactions between the modalities. Previous approaches mainly focus on the cross-modal alignment,
-while over-emphasizing the alignment of marginal distributions of the modalities would impose excess regularization and hinder the significant representations within each modality. Dirichlet process (DP) is a powerful Bayesian non-parametric model that can amplify the most prominent features by its richer-gets-richer property, which allocates increasing weights to them. Inspired by this, we propose a novel DP-driven multimodal learning framework to automatically optimize the tradeoff between learn
-ing prominent intra-modal representation and cross-modal alignment. Specifically, we assume a mixture of multivariate Gaussian distribution for each modality and propose to calculate the mixture weights of all mixture components with DP. Therefore, DP can dynamically allocate the contributions of features and select the prominent features by its richer-gets-richer property. Extensive experiments on clinical and general multimodal datasets demonstrate the superior performance of our model over other competitors. Ablation analysis further validates the effectiveness of DP in aligning modality distributions and its robustness to changes in key hyperparameters
+-------------
+### Background
+Developing effective multimodal fusion approaches has been increasingly essential as they demonstrate promising performance in many real-world scenarios, such as healthcare and finance. The key challenge is how to preserve the feature expressiveness in each modality while learning cross-modal interactions between the modalities. Previous approaches mainly focus on the cross-modal alignment, while over-emphasizing the alignment of marginal distributions of the modalities would impose excess regularization and hinder the significant representations within each modality. Dirichlet process (DP) is a powerful Bayesian non-parametric model that can amplify the most prominent features by its richer-gets-richer property, which allocates increasing weights to them. Inspired by this, we propose a novel DP-driven multimodal learning framework to automatically optimize the tradeoff between learning prominent intra-modal representation and cross-modal alignment. Specifically, we assume a mixture of multivariate Gaussian distribution for each modality and propose to calculate the mixture weights of all mixture components with DP. Therefore, DP can dynamically allocate the contributions of features and select the prominent features by its richer-gets-richer property. Extensive experiments on clinical and general multimodal datasets demonstrate the superior performance of our model over other competitors. Ablation analysis further validates the effectiveness of DP in aligning modality distributions and its robustness to changes in key hyperparameters
 
 
-Overview of the DPMM network
-====================================
+-------------
+### Overview of the DPMM
 
 We first extract and link the datasets from MIMIC-IV, MIMIC-III, and MIMIC-CXR based on the task definition (i.e., in hospital mortality prediction, or readmission prediction). The data splits of the training, validation, and test sets are summarized for each task, and the prevalence of positive and negative labels for in-hospital mortality and readmission is shown in 
-![](figures/datset_summary.png)
+![dataset_summary](figures/datset_summary.png)
 
-
-Environment setup
-==================
-
-    git clone https://github.com/HKU-MedAI/DPMM.git
-    cd DPMM
-    conda env create -f environment.yml
-    conda activate DPMM
-
-Dataset
 -------------
+### Environment setup
+``` 
+git clone https://github.com/HKU-MedAI/DPMM.git
+cd DPMM
+conda env create -f environment.yml
+conda activate DPMM
+```
+
+-------------
+### Dataset
 
 We used [MIMIC-IV EHR](https://physionet.org/content/mimiciv/2.2/), [MIMIC CXR IMAGE](https://physionet.org/content/mimic-cxr-jpg/2.0.0/) and [MIMIC CXR REPORT](https://physionet.org/content/mimic-cxr/2.1.0/) for MIMIC-IV experiments on bi-modal(EHR time-series and CXR image) and tri-model(EHR time-series, CXR image and radiology report) settings.
 We used [MIMIC-III EHR](https://physionet.org/content/mimiciii/1.4/) and [MIMIC-III NOTE](https://physionet.org/content/mimiciii/1.4/) for MIMIC-III experiments on EHR time-series and clinical note modality.
@@ -125,12 +122,12 @@ Argument 'fusion_type' defines the fusion baselines and our proposed approach, o
 
 Please refer to arguments.py for further configurations.
 
-Overview of the network with DPMM module
-====================================
-![](figures/framework.png)
+-------------
+### Overview of the network with DPMM module
+![framework](figures/framework.png)
 
-Model training
------------------
+-------------
+#### Model training
 
 ```
 # dp learning on partially matched dataset
@@ -151,8 +148,9 @@ sh ./scripts/readmission/mimic4/triple/dp.sh # READM task on MIMIC-IV
 ```
 We provide the training and evaluation scripts inside 'scripts' directory for other baselines as well for the results reported in the paper. 
 
-Model evaluation
 ------------------
+#### Model evaluation
+
 Set the 'load_state' to the best model checkpoint path from above experiments before running the following scripts.
 ```
 # dp learning on partially matched dataset
@@ -172,9 +170,8 @@ sh ./scripts/mortality/eval/mimic4/triple/dp.sh # IHM task on MIMIC-IV
 sh ./scripts/readmission/eval/mimic4/triple/dp.sh # READM task on MIMIC-IV
 ```
 
-Citation 
-============
-
+------------------
+### Citation 
 If you use this code for your research, please consider citing:
 
 ```
