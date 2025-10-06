@@ -7,7 +7,6 @@ from trainers.mimic3.fusion_trainer import FusionTrainer
 from trainers.mimic3.mmtm_trainer import MMTMTrainer
 from trainers.mimic3.daft_trainer import DAFTTrainer
 from trainers.mimic3.drfuse_trainer import DrFuseTrainer
-from trainers.mimic3.copula_trainer import CopulaTrainer
 from trainers.mimic3.dp_trainer import DirichletProcessTrainer
 from ehr_utils.preprocessing import Discretizer, Normalizer
 from dataset_mimic3.ehr_dataset import get_datasets
@@ -76,16 +75,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     args.ehr_data_dir = MIMIC3_DATA_DIR
     args.normalizer_state = MIMIC3_NORMALIZER_PATH
-    # args.data_pairs = "paired_ehr_note"
-    # create a directory to save the results
     path = Path(args.save_dir)
     path.mkdir(parents=True, exist_ok=True)
-
     discretizer, normalizer = get_ehr_dataset_info(args)
-
-    # aurocs = []
-    # auprcs = []
-    # f1s = []
 
     for seed in [1002]:
         args.load_state = None
@@ -121,8 +113,6 @@ if __name__ == "__main__":
             trainer = DAFTTrainer(train_dl, val_dl, args, test_dl=test_dl)
         elif args.fusion_type == "drfuse":
             trainer = DrFuseTrainer(train_dl, val_dl, args, test_dl=test_dl)
-        elif args.fusion_type == "copula":
-            trainer = CopulaTrainer(train_dl, val_dl, args, test_dl=test_dl)
         elif args.fusion_type == "dp":
             trainer = DirichletProcessTrainer(train_dl, val_dl, args, test_dl=test_dl)
         else:
@@ -134,33 +124,10 @@ if __name__ == "__main__":
             trainer.args.load_state = args.save_dir + "/best_checkpoint.pth.tar"
             trainer.load_state()
             trainer.eval()
-            # ret = trainer.eval()['joint'] if args.fusion_type == 'mmtm' else trainer.eval()
-            # auprcs.append(ret['auprc_mean'])
-            # aurocs.append(ret['auroc_mean'])
-            # f1s.append(ret['f1_mean'])
 
         elif args.mode == "eval":
             trainer.args.load_state = args.save_dir + "/best_checkpoint.pth.tar"
             trainer.load_state()
             trainer.eval()
-            # ret = trainer.eval()['joint'] if args.fusion_type == 'mmtm' else trainer.eval()
-            # auprcs.append(ret['auprc_mean'])
-            # aurocs.append(ret['auroc_mean'])
-            # f1s.append(ret['f1_mean'])
         else:
             raise ValueError("not Implementation for args.mode")
-
-    # aurocs = np.array(aurocs)
-    # auprcs = np.array(auprcs)
-    # f1s = np.array(f1s)
-
-    # mean_auroc = np.mean(aurocs)
-    # std_auroc = np.std(aurocs)
-    # mean_auprc = np.mean(auprcs)
-    # std_auprc = np.std(auprcs)
-    # mean_f1 = np.mean(f1s)
-    # std_f1 = np.std(f1s)
-
-    # print(f"==> auroc: {mean_auroc:.4f} +/- {std_auroc:.4f}")
-    # print(f"==> auprc: {mean_auprc:.4f} +/- {std_auprc:.4f}")
-    # print(f"==> f1: {mean_f1:.4f} +/- {std_f1:.4f}")

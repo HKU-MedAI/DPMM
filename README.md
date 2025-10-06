@@ -1,5 +1,6 @@
-## Code for DPMM: Amplifying Prominent Representations in Multimodal Learning via Variational Dirichlet Process
+## DPMM: Amplifying Prominent Representations in Multimodal Learning via Variational Dirichlet Process
 
+**Our paper is accepted at NeurIPS 2025!**
 
 Table of contents
 =================
@@ -10,7 +11,7 @@ Table of contents
 - [Overview of the DPMM network](#overview-of-the-dpmm-network)
 - [Environment setup](#environment-setup)
   - [Dataset](#dataset)
-- [Overview of the network with DPMM module](#overview-of-the-network-with-cm2-module)
+- [Overview of the network with DPMM module](#overview-of-the-network-with-dpmm-module)
   - [Model training](#model-training)
   - [Model evaluation](#model-evaluation)
 - [Citation](#citation)
@@ -34,7 +35,7 @@ We first extract and link the datasets from MIMIC-IV, MIMIC-III, and MIMIC-CXR b
 Environment setup
 ==================
 
-    git clone xxx
+    git clone https://github.com/HKU-MedAI/DPMM.git
     cd DPMM
     conda env create -f environment.yml
     conda activate DPMM

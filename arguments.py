@@ -23,7 +23,7 @@ def args_parser():
         # normalizer setting 
     parser.add_argument('--timestep', type=float, default=2.0, help="fixed timestep used in the dataset")
     parser.add_argument('--imputation', type=str, default='previous')
-    parser.add_argument('--normalizer_state', type=str, default='/disk1/fwu/myProjects/MedFuse/data/ihm_ts.normalizer',
+    parser.add_argument('--normalizer_state', type=str, default='/data/ihm_ts.normalizer',
                         help='Path to a state file of a normalizer. Leave none if you want to use one of the provided ones.')
     
     # training setting
@@ -72,12 +72,6 @@ def args_parser():
     parser.add_argument('--dp_normalize_feats', action="store_true")
     parser.add_argument('--dp_resample', type=bool, default=True)
     parser.add_argument('--replace_w_align', type=str, default=None, help='replace_w_align: kl, cos, na')
-        # copula setting
-    parser.add_argument('--copula', type=float, default=0.000001, help='cupula weight')
-    parser.add_argument('--copula_fuse_type', type=str, default='lstm', help='cupula_fuse_type: lstm, mha')
-    parser.add_argument('--copula_normalize_feats', action="store_true")
-    parser.add_argument('--copula_resample', type=bool, default=True)
-    parser.add_argument('--copula_family', type=str, default='Frank', help='cupula_family: Frank, Gumbel, Gaussian')
         # drfuse setting   
     parser.add_argument('--lambda_disentangle_shared', type=float, default=1)
     parser.add_argument('--lambda_disentangle_ehr', type=float, default=1)
@@ -100,13 +94,13 @@ def args_parser():
     
     # path setting
     parser.add_argument('--ehr_data_dir', type=str, help='Path to the data of phenotyping fusion_type',
-                        default='/disk1/fwu/myProjects/MedFuse/data/')
+                        default='/data/')
     parser.add_argument('--cxr_data_dir', type=str, help='Path to the data of phenotyping fusion_type',
-                        default='/disk1/fwu/myProjects/MedFuse/data/mimic-cxr/')
+                        default='/data/mimic-cxr/')
     parser.add_argument('--save_dir', type=str, help='Directory relative which all output files are stored',
                     default='checkpoints/debug')
 
-    # Copula parameters
+    #hyper parameters
     parser.add_argument('--K', type=int, default=3)
     parser.add_argument('--rho_scale', type=float, default=-3)
     parser.add_argument('--eta', type=float, default=1)
@@ -116,5 +110,4 @@ def args_parser():
 
     # some default setting
     parser.set_defaults(dp_normalize_feats=True)
-    parser.set_defaults(copula_normalize_feats=True)
     return parser
